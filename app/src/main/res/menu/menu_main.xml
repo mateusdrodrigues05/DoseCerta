@@ -1,0 +1,28 @@
+<menu xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    tools:showIn="navigation_view">
+    <group android:checkableBehavior ="single">
+        <item
+            android:title="Home"
+            android:id="@+id/navHome"
+            android:icon="@drawable/ic_home"/>
+        <item
+            android:title="Catalogo"
+            android:id="@+id/navCatalog"
+            android:icon="@drawable/ic_catalog"/>
+        <item
+            android:title="Pedidos"
+            android:id="@+id/navDelivey"
+            android:icon="@drawable/ic_delivery"/>
+        <item
+            android:title="Carrinho"
+            android:id="@+id/navCartShop"
+            android:icon="@drawable/ic_cart_shop"/>
+        <item
+            android:title="Perfil"
+            android:id="@+id/navProfile"
+            android:icon="@drawable/ic_profile"/>
+
+    </group>
+</menu>
