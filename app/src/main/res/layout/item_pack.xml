@@ -86,7 +86,8 @@
             app:cornerRadius="20dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/tvPreco" />
+            app:layout_constraintTop_toTopOf="@id/tvPreco"
+            android:backgroundTint="@color/orange"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

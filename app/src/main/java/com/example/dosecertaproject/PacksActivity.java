@@ -3,6 +3,7 @@ package com.example.dosecertaproject;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 
 import androidx.activity.EdgeToEdge;
@@ -10,8 +11,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.example.dosecertaproject.Adapters.ListaPacksRecyclerAdapter;
+import com.example.dosecertaproject.Models.Pack;
+import com.example.dosecertaproject.Models.SingletonManagerRestaurant;
 import com.example.dosecertaproject.databinding.ActivityPacksBinding;
+
+import java.util.ArrayList;
 
 public class PacksActivity extends AppCompatActivity {
 
@@ -33,12 +40,32 @@ public class PacksActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        ArrayList<Pack> packs = (ArrayList<Pack>) SingletonManagerRestaurant.getInstance().getPacks();
+
+
+        ListaPacksRecyclerAdapter adaptador = new ListaPacksRecyclerAdapter(packs,
+                new ListaPacksRecyclerAdapter.OnPackClickListener() {
+                    @Override
+                    public void onPackClick(Pack pack) {
+                        PackDialogFragment dialog = new PackDialogFragment();
+                        dialog.show(getSupportFragmentManager(), "PackDialog");
+                    }
+                });
+
+
+
+
+
+        binding.rvPacks.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvPacks.setAdapter(adaptador);
+        binding.rvPacks.setNestedScrollingEnabled(false);
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
-            finish(); // or onBackPressed();
+            finish();
             return true;
         }
         return super.onOptionsItemSelected(item);
