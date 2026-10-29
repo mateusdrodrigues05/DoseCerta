@@ -5,7 +5,8 @@
     android:layout_height="match_parent"
     android:background="#FAFAF7"
     android:fillViewport="true"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:id="@+id/fragmentContainer">
 
     <!-- Hero image -->
     <ImageView

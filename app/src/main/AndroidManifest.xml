@@ -29,6 +29,11 @@
             android:name=".RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".PacksActivity"
+            android:theme="@style/Theme.DoseCertaProject.WithActionBar"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
