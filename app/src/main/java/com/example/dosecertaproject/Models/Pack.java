@@ -2,6 +2,7 @@ package com.example.dosecertaproject.Models;
 
 public class Pack {
 
+    //private int id;
     private String name;
     private int num_dishes;
     private double price;
@@ -10,6 +11,7 @@ public class Pack {
 
 
     public Pack(String name, int num_dishes, double price, String description, int foto){
+        //this.id = id;
         this.name = name;
         this.num_dishes = num_dishes;
         this.price = price;

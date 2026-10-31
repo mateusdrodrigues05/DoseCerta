@@ -48,7 +48,7 @@ public class PacksActivity extends AppCompatActivity {
                 new ListaPacksRecyclerAdapter.OnPackClickListener() {
                     @Override
                     public void onPackClick(Pack pack) {
-                        PackDialogFragment dialog = new PackDialogFragment();
+                        PackDialogFragment dialog = PackDialogFragment.newInstance(pack);
                         dialog.show(getSupportFragmentManager(), "PackDialog");
                     }
                 });

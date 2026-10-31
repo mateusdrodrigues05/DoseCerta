@@ -15,7 +15,9 @@ public class SingletonManagerRestaurant {
 
     private SingletonManagerRestaurant() {
         packs = new ArrayList<>();
+        pratos = new ArrayList<>();
         loadData();
+        loadPratos();
     }
 
     public static SingletonManagerRestaurant getInstance(){
@@ -36,5 +38,20 @@ public class SingletonManagerRestaurant {
         packs.add(new Pack("Pack Semanal", 5, 32.99,"Perfeito para quem quer receber apenas 5 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood));
         packs.add(new Pack("Pack Completo", 7, 51.99,"Perfeito para quem quer receber apenas 7 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood2));
         packs.add(new Pack("Pack Familiar", 10, 73.99,"Perfeito para quem quer receber apenas 10 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood));
+    }
+
+
+
+    //========Dishes==========
+    private List<Prato> pratos;
+
+    public List<Prato> getPratos() { return pratos; }
+
+    private void loadPratos() {
+        pratos.add(new Prato("Frango Grelhado",    "Frango grelhado com legumes"));
+        pratos.add(new Prato("Bacalhau com Natas", "Bacalhau cremoso com natas"));
+        pratos.add(new Prato("Arroz de Pato",      "Arroz de pato estufado"));
+        pratos.add(new Prato("Salmão no Forno",    "Salmão assado com batata"));
+        pratos.add(new Prato("Massa à Bolonhesa",  "Massa com molho de carne"));
     }
 }

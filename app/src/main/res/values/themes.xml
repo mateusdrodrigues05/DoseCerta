@@ -6,5 +6,6 @@
 
     <!-- Theme with ActionBar for specific activities -->
     <style name="Theme.DoseCertaProject.WithActionBar" parent="Theme.MaterialComponents.DayNight">
+        <item name="colorPrimary">@color/orange</item>
     </style>
 </resources>
