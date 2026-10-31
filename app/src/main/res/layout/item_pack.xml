@@ -16,7 +16,7 @@
 
         <!-- Imagem grande no topo -->
         <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/ivPrato"
+            android:id="@+id/ivPack"
             android:layout_width="0dp"
             android:layout_height="180dp"
             android:scaleType="centerCrop"
@@ -41,7 +41,7 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ivPrato"
+            app:layout_constraintTop_toBottomOf="@id/ivPack"
             tools:text="Pack 1 Refeição" />
 
         <TextView

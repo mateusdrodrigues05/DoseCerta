@@ -16,7 +16,7 @@ public class SingletonManagerRestaurant {
     private SingletonManagerRestaurant() {
         packs = new ArrayList<>();
         pratos = new ArrayList<>();
-        loadData();
+        loadPacks();
         loadPratos();
     }
 
@@ -32,7 +32,11 @@ public class SingletonManagerRestaurant {
         return packs;
     }
 
-    private void loadData(){
+    public ArrayList<Pack> getPopularPacks() {
+        return new ArrayList<>(packs.subList(0, Math.min(4, packs.size())));
+    }
+
+    private void loadPacks(){
         packs.add(new Pack("Pack Individual", 1, 12.99,"Perfeito para quem quer receber apenas 1 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood));
         packs.add(new Pack("Pack Simples", 2, 23.99,"Perfeito para quem quer receber apenas 2 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood2));
         packs.add(new Pack("Pack Semanal", 5, 32.99,"Perfeito para quem quer receber apenas 5 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood));
@@ -47,11 +51,15 @@ public class SingletonManagerRestaurant {
 
     public List<Prato> getPratos() { return pratos; }
 
+    public ArrayList<Prato> getPopularDishes() {
+        return new ArrayList<>(pratos.subList(0, Math.min(3, pratos.size())));
+    }
+
     private void loadPratos() {
-        pratos.add(new Prato("Frango Grelhado",    "Frango grelhado com legumes"));
-        pratos.add(new Prato("Bacalhau com Natas", "Bacalhau cremoso com natas"));
-        pratos.add(new Prato("Arroz de Pato",      "Arroz de pato estufado"));
-        pratos.add(new Prato("Salmão no Forno",    "Salmão assado com batata"));
-        pratos.add(new Prato("Massa à Bolonhesa",  "Massa com molho de carne"));
+        pratos.add(new Prato("Frango Grelhado",    "Frango grelhado com legumes", 12.99, R.drawable.platesoffood));
+        pratos.add(new Prato("Bacalhau com Natas", "Bacalhau cremoso com natas", 12.99, R.drawable.platesoffood));
+        pratos.add(new Prato("Arroz de Pato",      "Arroz de pato estufado", 12.99, R.drawable.platesoffood));
+        pratos.add(new Prato("Salmão no Forno",    "Salmão assado com batata", 12.99, R.drawable.platesoffood));
+        pratos.add(new Prato("Massa à Bolonhesa",  "Massa com molho de carne", 12.99, R.drawable.platesoffood));
     }
 }

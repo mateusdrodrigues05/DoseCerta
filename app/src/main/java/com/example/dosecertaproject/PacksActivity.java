@@ -51,8 +51,7 @@ public class PacksActivity extends AppCompatActivity {
                         PackDialogFragment dialog = PackDialogFragment.newInstance(pack);
                         dialog.show(getSupportFragmentManager(), "PackDialog");
                     }
-                });
-
+                }, R.layout.item_pack);
 
 
 
