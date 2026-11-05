@@ -4,4 +4,5 @@
     <color name="white">#FFFFFFFF</color>
     <color name="gray">#B5B5B5</color>
     <color name="orange">#E4901B</color>
+    <color name="ligth_orange">#55E4901B</color>
 </resources>

@@ -43,11 +43,11 @@ public class MenuMainActivity extends AppCompatActivity {
         } else if (id == R.id.navCatalog) {
             carregarFragmento(new CatalogoFragment());
         }else if (id == R.id.navDelivey) {
-            //carregarFragmento(new PedidosFragment());
+            carregarFragmento(new DeliveryFragment());
         }else if (id == R.id.navCartShop) {
             //carregarFragmento(new CarrinhoFragment());
         }else if (id == R.id.navProfile) {
-            //carregarFragmento(new PerfilFragment());
+            carregarFragmento(new SettingsFragment());
         }else {
             Toast.makeText(this, "Nenhum encontrado", Toast.LENGTH_SHORT).show();
         }

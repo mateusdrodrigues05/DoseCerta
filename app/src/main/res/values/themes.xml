@@ -8,4 +8,12 @@
     <style name="Theme.DoseCertaProject.WithActionBar" parent="Theme.MaterialComponents.DayNight">
         <item name="colorPrimary">@color/orange</item>
     </style>
+
+    <style name="Theme.DoseCertaProject.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.DoseCertaProject.BottomNav</item>
+    </style>
+
+    <style name="ThemeOverlay.DoseCertaProject.BottomNav" parent="">
+        <item name="colorSecondaryContainer">@color/ligth_orange</item>
+    </style>
 </resources>
