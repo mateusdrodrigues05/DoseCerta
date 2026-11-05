@@ -31,7 +31,19 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".PacksActivity"
+            android:exported="false"
             android:theme="@style/Theme.DoseCertaProject.WithActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CarrinhoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".DetalhesPratoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".FavoritosActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
