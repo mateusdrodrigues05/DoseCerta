@@ -2,6 +2,7 @@ package com.example.dosecertaproject.Adapters;
 
 import android.content.ClipData;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -21,25 +22,6 @@ public class ListaDishesRecyclerAdapter extends RecyclerView.Adapter<ListaDishes
     public ListaDishesRecyclerAdapter(ArrayList<Prato> pratos, String textButton) {
         this.pratos = pratos;
         this.buttonText = textButton;
-    }
-
-
-    @NonNull
-    @Override
-    public ListaDishesRecyclerAdapter.ItemViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        ItemPratoBinding binding = ItemPratoBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
-        return new ItemViewHolder(binding);
-    }
-
-    @Override
-    public void onBindViewHolder(@NonNull ListaDishesRecyclerAdapter.ItemViewHolder holder, int position) {
-        Prato prato = pratos.get(position);
-        holder.bind(prato);
-    }
-
-    @Override
-    public int getItemCount() {
-        return pratos.size();
     }
 
     public class ItemViewHolder extends RecyclerView.ViewHolder{
@@ -62,4 +44,22 @@ public class ListaDishesRecyclerAdapter extends RecyclerView.Adapter<ListaDishes
         }
     }
 
+
+    @NonNull
+    @Override
+    public ListaDishesRecyclerAdapter.ItemViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        ItemPratoBinding binding = ItemPratoBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
+        return new ItemViewHolder(binding);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull ListaDishesRecyclerAdapter.ItemViewHolder holder, int position) {
+        Prato prato = pratos.get(position);
+        holder.bind(prato);
+    }
+
+    @Override
+    public int getItemCount() {
+        return pratos.size();
+    }
 }

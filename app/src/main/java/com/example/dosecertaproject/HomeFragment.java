@@ -40,7 +40,10 @@ public class HomeFragment extends Fragment {
 
         //===== Popular Packs ========
         ArrayList<Pack> popularPaks = singleton.getPopularPacks();
-        PacksAdapter = new ListaPacksRecyclerAdapter(popularPaks, null, R.layout.item_pack_home);
+        PacksAdapter = new ListaPacksRecyclerAdapter(popularPaks, pack -> {
+            Intent intent = new Intent(getActivity(), PacksActivity.class);
+            startActivity(intent);
+        }, R.layout.item_pack_home);
 
         //set the list of popular packs
         binding.rvPopularPacks.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));

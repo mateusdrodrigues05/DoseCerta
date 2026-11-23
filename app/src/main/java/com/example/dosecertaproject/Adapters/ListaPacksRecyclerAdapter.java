@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.example.dosecertaproject.Models.Pack;
 import com.example.dosecertaproject.R;
-import com.example.dosecertaproject.databinding.ItemPackBinding;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -35,49 +34,41 @@ public class ListaPacksRecyclerAdapter extends RecyclerView.Adapter<ListaPacksRe
         void onPackClick(Pack pack);
     }
 
-
-    //use findviewbyif because this adapter use a many layouts
-    //all layouts need have the same ids on components
+    //use findviewbyid because that adapter use 2 diferentes layots
     public class ItemViewHolder extends RecyclerView.ViewHolder {
-        private final TextView tvNome, tvDescricao, tvPreco;
+        private final TextView tvNome;
+        private final TextView tvDescricao;
+        private final TextView tvPreco;
         private final ImageView ivPack;
         private final Button btnAdicionar;
 
-        public ItemViewHolder(View view) {
-            super(view);
-            tvNome = view.findViewById(R.id.tvNome);
-            tvDescricao = view.findViewById(R.id.tvDescricao);
-            tvPreco = view.findViewById(R.id.tvPreco);
-            ivPack = view.findViewById(R.id.ivPack);
-            btnAdicionar = view.findViewById(R.id.btnAdicionar);
+        public ItemViewHolder(View itemView) {
+            super(itemView);
+            tvNome = itemView.findViewById(R.id.tvNome);
+            tvDescricao = itemView.findViewById(R.id.tvDescricao);
+            tvPreco = itemView.findViewById(R.id.tvPreco);
+            ivPack = itemView.findViewById(R.id.ivPack);
+            btnAdicionar = itemView.findViewById(R.id.btnAdicionar);
         }
 
-        // Metodo bind() preenche os dados na linha
         public void bind(Pack pack) {
             if(tvNome != null){
                 tvNome.setText(pack.getName());
             }
-
             if(tvDescricao != null) {
                 tvDescricao.setText(pack.getDescription());
             }
-
             if(tvPreco != null){
                 tvPreco.setText(String.format("€ %.2f", pack.getPrice()));
             }
-
             if(ivPack != null){
                 Glide.with(itemView.getContext())
                         .load(pack.getFoto())
                         .into(ivPack);
             }
-
-
             itemView.setOnClickListener(v -> {
                 if (listener != null) listener.onPackClick(pack);
             });
-
-
             if (btnAdicionar != null) {
                 btnAdicionar.setOnClickListener(v -> {
                     if (listener != null) listener.onPackClick(pack);
@@ -87,7 +78,7 @@ public class ListaPacksRecyclerAdapter extends RecyclerView.Adapter<ListaPacksRe
         }
     }
 
-    //use view class because this adapter use a diferents layouts
+    //use view / findviewbyid class because this adapter use a diferents layouts
     @NonNull
     @Override
     public ItemViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -105,4 +96,6 @@ public class ListaPacksRecyclerAdapter extends RecyclerView.Adapter<ListaPacksRe
     public int getItemCount() {
         return listaPacks.size();
     }
+
+
 }
