@@ -641,7 +641,7 @@
             android:text="Adicionar · 12,50 €"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            android:backgroundTint="#313131"
+            android:backgroundTint="#D84315"
             android:textSize="16sp"
             android:textStyle="bold" />
     </LinearLayout>

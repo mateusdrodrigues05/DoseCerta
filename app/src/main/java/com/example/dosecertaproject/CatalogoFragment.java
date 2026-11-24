@@ -3,62 +3,49 @@ package com.example.dosecertaproject;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link CatalogoFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import com.example.dosecertaproject.Adapters.ListaDishesRecyclerAdapter;
+import com.example.dosecertaproject.Models.Prato;
+import com.example.dosecertaproject.Models.SingletonManagerRestaurant;
+import com.example.dosecertaproject.databinding.FragmentCatalogoBinding;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class CatalogoFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private FragmentCatalogoBinding binding;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private ListaDishesRecyclerAdapter DishesAdapter;
 
     public CatalogoFragment() {
-        // Required empty public constructor
-    }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment CatalogoFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static CatalogoFragment newInstance(String param1, String param2) {
-        CatalogoFragment fragment = new CatalogoFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentCatalogoBinding.inflate(inflater, container, false);
+
+        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
+
+        List<Prato> pratos = singleton.getPratos();
+        DishesAdapter = new ListaDishesRecyclerAdapter(pratos, "Ver Mais");
+
+        binding.rvPratos.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvPratos.setAdapter(DishesAdapter);
+
+        return binding.getRoot();
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_catalogo, container, false);
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
+
 }

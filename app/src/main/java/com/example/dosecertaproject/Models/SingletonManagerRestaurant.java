@@ -71,6 +71,13 @@ public class SingletonManagerRestaurant {
         pratos.add(new Prato("Massa à Bolonhesa",  "Massa com molho de carne", 12.99, R.drawable.platesoffood));
     }
 
+    public Prato getPrato(int id){
+        if(id >= 0 && id < pratos.size()){
+            return pratos.get(id);
+        }
+        return null;
+    }
+
 
     //=========Delivery=========
     private List<Delivery> deliveries = new ArrayList<>();
