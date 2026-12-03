@@ -65,7 +65,7 @@ public class ListaDeliveryRecyclerAdapter extends RecyclerView.Adapter<ListaDeli
             //send dishes for delivery layout
             RecyclerView recycler = deliveryDishes.findViewById(R.id.deliveryDishes);
             recycler.setLayoutManager(new LinearLayoutManager(v.getContext()));
-            recycler.setAdapter(new ListaDishesRecyclerAdapter(new ArrayList<>(delivery.getPratos()), "Ver Mais"));
+            recycler.setAdapter(new ListaDeliveryDishesRecyclerAdapter(new ArrayList<>(delivery.getPratos())));
 
             PopupWindow popupWindow = new PopupWindow(
                     deliveryDishes,

@@ -2,21 +2,26 @@ package com.example.dosecertaproject.Models;
 
 public class Pack {
 
-    //private int id;
-    private String name;
-    private int num_dishes;
-    private double price;
-    private String description;
-    private int foto;
+    private static int autoIncrementId = 1;
+    public int id;
+    public String name;
+    public int num_dishes;
+    public double price;
+    public String description;
+    public int foto;
 
 
     public Pack(String name, int num_dishes, double price, String description, int foto){
-        //this.id = id;
+        this.id = autoIncrementId;
         this.name = name;
         this.num_dishes = num_dishes;
         this.price = price;
         this.description = description;
         this.foto = foto;
+    }
+
+    public int getId() {
+        return id;
     }
 
     public String getName() {

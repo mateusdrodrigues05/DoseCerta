@@ -2,15 +2,17 @@ package com.example.dosecertaproject.Models;
 
 public class Prato {
 
-    //private int id;
-    private String name;
-    private String description;
-    private double preco;
-    private int imgCapa;
-    private int quantidade;
+    private static int autoIncrementId = 1;
+    public int id;
+    public String name;
+    public String description;
+    public double preco;
+    public int imgCapa;
+    public int quantidade;
 
 
     public Prato(String name, String description, double preco, int imgCapa) {
+        this.id = autoIncrementId;
         this.name = name;
         this.description = description;
         this.preco = preco;
@@ -18,6 +20,9 @@ public class Prato {
         this.quantidade = 0;
     }
 
+    public int getId() {
+        return id;
+    }
 
     public double getPreco() {
         return preco;

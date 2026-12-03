@@ -3,6 +3,7 @@ package com.example.dosecertaproject;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -13,16 +14,19 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 
+import com.example.dosecertaproject.Models.Delivery;
 import com.example.dosecertaproject.Models.Pack;
 import com.example.dosecertaproject.Models.Prato;
 import com.example.dosecertaproject.Models.SingletonManagerRestaurant;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class PackDialogFragment extends DialogFragment {
 
     private Pack pack;
     private TextView tvTotal;
+    List<Prato> pratos = SingletonManagerRestaurant.getInstance().getPratos();
 
     public static PackDialogFragment newInstance(Pack pack) {
         PackDialogFragment dialog = new PackDialogFragment();
@@ -52,7 +56,6 @@ public class PackDialogFragment extends DialogFragment {
         );
 
         // Reset all quantities every time dialog opens
-        List<Prato> pratos = SingletonManagerRestaurant.getInstance().getPratos();
         for (Prato p : pratos) p.setQuantidade(0);
 
         // Inflate custom view
@@ -114,9 +117,11 @@ public class PackDialogFragment extends DialogFragment {
                                 "Faltam " + (pack.getNum_dishes() - total) + " pratos!",
                                 Toast.LENGTH_SHORT).show();
                     } else {
+                        criarPack(pratos, pack);
                         Toast.makeText(requireContext(),
                                 "Pack confirmado!", Toast.LENGTH_SHORT).show();
                     }
+
                 })
                 .setNegativeButton("Cancelar", null)
                 .create();
@@ -133,5 +138,23 @@ public class PackDialogFragment extends DialogFragment {
     private void atualizarTotal(List<Prato> pratos) {
         int total = getTotalSelecionado(pratos);
         tvTotal.setText(total + " / " + pack.getNum_dishes() + " pratos selecionados");
+    }
+
+    private void criarPack(List<Prato> pratos, Pack pack){
+        ArrayList<Prato> pratosSelecionados = new ArrayList<>();
+        for (Prato prato: pratos) {
+            if(prato.getQuantidade() >= 1){
+                pratosSelecionados.add(prato);
+            }
+        }
+
+        //create a delivery list and save on singleton
+        Delivery novaDelivery = new Delivery(pack.getName(), "pendente", pack.getFoto(), pack.getPrice(), pratosSelecionados);
+        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
+        singleton.criarDelivery(novaDelivery);
+
+        for (Prato p : pratosSelecionados) {
+            Log.d("DEBUG", p.getName() + " - " + p.getQuantidade());
+        }
     }
 }

@@ -85,9 +85,10 @@ public class SingletonManagerRestaurant {
     public List<Delivery> getDeliveries() { return deliveries; }
 
     private void loadDeliveries() {
-        List<Prato> popular = getPopularDishes();
-        deliveries.add(new Delivery(1,"Pack Individual", "Pending", R.drawable.platesoffood, 12.50, popular));
-        deliveries.add(new Delivery(2,"Pack Semanal", "Completed", R.drawable.platesoffood, 30.00, popular));
-        deliveries.add(new Delivery(3,"Pack Simples", "Delivered", R.drawable.platesoffood, 23.99, popular));
+
+    }
+
+    public void criarDelivery(Delivery delivery){
+        deliveries.add(delivery);
     }
 }

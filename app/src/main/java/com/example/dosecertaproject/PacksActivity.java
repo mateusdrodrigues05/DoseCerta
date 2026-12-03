@@ -54,8 +54,6 @@ public class PacksActivity extends AppCompatActivity {
                 }, R.layout.item_pack);
 
 
-
-
         binding.rvPacks.setLayoutManager(new LinearLayoutManager(this));
         binding.rvPacks.setAdapter(adaptador);
         binding.rvPacks.setNestedScrollingEnabled(false);

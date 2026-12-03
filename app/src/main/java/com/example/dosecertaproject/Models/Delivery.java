@@ -4,16 +4,17 @@ import java.util.List;
 
 public class Delivery {
 
-    private int id;
-    private String pack;
-    private String user;
-    private String status;
-    private int img;
-    private double price;
-    private List<Prato> pratos;
+    private static int autoIncrementId = 1;
+    public int id;
+    public String pack;
+    public String user;
+    public String status;
+    public int img;
+    public double price;
+    public List<Prato> pratos;
 
-    public Delivery(int id, String pack, String status, int img, double price, List<Prato> pratos){
-        this.id = id;
+    public Delivery(String pack, String status, int img, double price, List<Prato> pratos){
+        this.id = autoIncrementId;
         this.pack = pack;
         this.status = status;
         this.img = img;
@@ -23,10 +24,6 @@ public class Delivery {
 
     public int getId() {
         return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public String getPack() {
