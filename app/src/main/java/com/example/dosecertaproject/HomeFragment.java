@@ -17,6 +17,7 @@ import com.example.dosecertaproject.Adapters.ListaPacksRecyclerAdapter;
 import com.example.dosecertaproject.Models.Pack;
 import com.example.dosecertaproject.Models.Prato;
 import com.example.dosecertaproject.Models.SingletonManagerRestaurant;
+import com.example.dosecertaproject.Models.User;
 import com.example.dosecertaproject.databinding.FragmentHomeBinding;
 
 import java.util.ArrayList;
@@ -37,6 +38,15 @@ public class HomeFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
+
+        //===== CurrentUser info ======
+        User currentUser = singleton.getCurrentUser();
+        if(currentUser != null){
+            binding.userNameText.setText(currentUser.getUsername());
+        }else{
+            binding.userNameText.setText("Não Indentificado");
+        }
+
 
         //===== Popular Packs ========
         ArrayList<Pack> popularPaks = singleton.getPopularPacks();

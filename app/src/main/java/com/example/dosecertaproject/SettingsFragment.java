@@ -1,5 +1,8 @@
 package com.example.dosecertaproject;
 
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -8,12 +11,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link SettingsFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import com.example.dosecertaproject.Models.SingletonManagerRestaurant;
+import com.example.dosecertaproject.databinding.FragmentHomeBinding;
+import com.example.dosecertaproject.databinding.FragmentSettingsBinding;
+
 public class SettingsFragment extends Fragment {
+
+    private FragmentSettingsBinding binding;
 
     public SettingsFragment() {
         // Required empty public constructor
@@ -21,7 +25,21 @@ public class SettingsFragment extends Fragment {
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_settings, container, false);
+        binding = FragmentSettingsBinding.inflate(inflater, container, false);
+        SharedPreferences preferences = getActivity().getSharedPreferences("login_data", Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = preferences.edit();
+        binding.btnLogout.setOnClickListener(v -> {
+            SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
+            singleton.logout();
+            //clear preferences
+            editor.clear();
+            editor.apply();
+
+            Intent intent = new Intent(getActivity(), LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+        });
+
+        return binding.getRoot();
     }
 }

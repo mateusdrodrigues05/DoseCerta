@@ -97,6 +97,7 @@
             android:textColorHint="@color/gray"
             android:textSize="15sp" />
         <CheckBox
+            android:id="@+id/checkRemember"
             android:text="Remember me"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />

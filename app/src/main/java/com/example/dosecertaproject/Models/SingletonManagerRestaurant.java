@@ -17,9 +17,11 @@ public class SingletonManagerRestaurant {
         packs = new ArrayList<>();
         pratos = new ArrayList<>();
         deliveries = new ArrayList<>();
+        users = new ArrayList<>();
         loadPacks();
         loadPratos();
         loadDeliveries();
+        loadUsers();
     }
 
     public static SingletonManagerRestaurant getInstance(){
@@ -91,4 +93,38 @@ public class SingletonManagerRestaurant {
     public void criarDelivery(Delivery delivery){
         deliveries.add(delivery);
     }
+
+
+    //================ User Auth ========================
+    private List<User> users;
+    private User currentUser;
+
+    //private List<User> getUsers() {return users; }
+
+    private void loadUsers() {
+        users.add(new User("jony", "joaomanel@gmail.com", "jony123"));
+        users.add(new User("mary", "mariaalbertina@gmail.com", "mary123"));
+        users.add(new User("matt", "mateus@gmail.com", "mat321"));
+    }
+
+    public boolean login(String email, String pass){
+        for (User u : users) {
+            if(u.getEmail().equals(email)){
+                if(u.getPassword().equals(pass)){
+                    currentUser = u;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void logout(){
+        currentUser = null;
+    }
+
+    public User getCurrentUser(){
+        return currentUser;
+    }
+
 }
