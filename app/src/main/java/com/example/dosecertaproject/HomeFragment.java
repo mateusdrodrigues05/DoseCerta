@@ -39,6 +39,8 @@ public class HomeFragment extends Fragment {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
 
+        singleton.iniciarBD(requireContext());
+
         //===== CurrentUser info ======
         User currentUser = singleton.getCurrentUser();
         if(currentUser != null){

@@ -1,5 +1,7 @@
 package com.example.dosecertaproject.Models;
 
+import android.content.Context;
+
 import com.example.dosecertaproject.R;
 
 import java.util.ArrayList;
@@ -11,14 +13,18 @@ public class SingletonManagerRestaurant {
 
     private static SingletonManagerRestaurant instance;
 
+    private static BDHelper bdHelper = null;
 
+    public static void iniciarBD(Context context){
+        if(bdHelper == null){
+            bdHelper = new BDHelper(context);
+        }
+    }
 
     private SingletonManagerRestaurant() {
-        packs = new ArrayList<>();
         pratos = new ArrayList<>();
         deliveries = new ArrayList<>();
         users = new ArrayList<>();
-        loadPacks();
         loadPratos();
         loadDeliveries();
         loadUsers();
@@ -28,28 +34,18 @@ public class SingletonManagerRestaurant {
         if(instance == null){
             instance = new SingletonManagerRestaurant();
         }
-
         return instance;
     }
 
 
+    //==============BD===============
     //======packs=======
-    private List<Pack> packs;
-
     public List<Pack> getPacks(){
-        return packs;
+        return bdHelper.getAllPacksBD();
     }
 
     public ArrayList<Pack> getPopularPacks() {
-        return new ArrayList<>(packs.subList(0, Math.min(4, packs.size())));
-    }
-
-    private void loadPacks(){
-        packs.add(new Pack("Pack Individual", 1, 12.99,"Perfeito para quem quer receber apenas 1 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood));
-        packs.add(new Pack("Pack Simples", 2, 23.99,"Perfeito para quem quer receber apenas 2 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood2));
-        packs.add(new Pack("Pack Semanal", 5, 32.99,"Perfeito para quem quer receber apenas 5 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood));
-        packs.add(new Pack("Pack Completo", 7, 51.99,"Perfeito para quem quer receber apenas 7 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood2));
-        packs.add(new Pack("Pack Familiar", 10, 73.99,"Perfeito para quem quer receber apenas 10 refeições em casa, e nao se preocupar com mais nada.", R.drawable.platesoffood));
+        return new ArrayList<>(bdHelper.getAllPacksBD().subList(0, Math.min(4, bdHelper.getAllPacksBD().size())));
     }
 
 

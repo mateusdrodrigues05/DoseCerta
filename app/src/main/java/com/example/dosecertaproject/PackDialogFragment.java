@@ -48,6 +48,7 @@ public class PackDialogFragment extends DialogFragment {
 
         Bundle args = getArguments();
         pack = new Pack(
+                args.getInt("id"),
                 args.getString("nome"),
                 args.getInt("num_dishes"),
                 args.getDouble("preco"),

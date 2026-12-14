@@ -11,8 +11,8 @@ public class Pack {
     public int foto;
 
 
-    public Pack(String name, int num_dishes, double price, String description, int foto){
-        this.id = autoIncrementId;
+    public Pack(int id, String name, int num_dishes, double price, String description, int foto){
+        this.id = id;
         this.name = name;
         this.num_dishes = num_dishes;
         this.price = price;
@@ -23,6 +23,7 @@ public class Pack {
     public int getId() {
         return id;
     }
+    public void setId(int id){this.id = id;}
 
     public String getName() {
         return name;
