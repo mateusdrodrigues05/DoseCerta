@@ -131,7 +131,7 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvPratos"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="585dp"
         android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingStart="16dp"
@@ -142,21 +142,21 @@
         tools:listitem="@layout/item_prato" />
 
     <!-- Botão do carrinho -->
-    <TextView
-        android:id="@+id/btnVerCarrinho"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
-        android:background="@drawable/bg_button_small"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center"
-        android:text="Ver carrinho · 0 itens · 0,00 €"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold" />
+<!--    <TextView-->
+<!--        android:id="@+id/btnVerCarrinho"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="56dp"-->
+<!--        android:layout_marginStart="16dp"-->
+<!--        android:layout_marginTop="8dp"-->
+<!--        android:layout_marginEnd="16dp"-->
+<!--        android:layout_marginBottom="16dp"-->
+<!--        android:background="@drawable/bg_button_small"-->
+<!--        android:clickable="true"-->
+<!--        android:focusable="true"-->
+<!--        android:gravity="center"-->
+<!--        android:text="Ver carrinho · 0 itens · 0,00 €"-->
+<!--        android:textColor="#FFFFFF"-->
+<!--        android:textSize="16sp"-->
+<!--        android:textStyle="bold" />-->
 
 </LinearLayout>

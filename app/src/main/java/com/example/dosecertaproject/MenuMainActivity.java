@@ -44,8 +44,8 @@ public class MenuMainActivity extends AppCompatActivity {
             carregarFragmento(new CatalogoFragment());
         }else if (id == R.id.navDelivey) {
             carregarFragmento(new DeliveryFragment());
-        }else if (id == R.id.navCartShop) {
-            //carregarFragmento(new CarrinhoFragment());
+        }else if (id == R.id.navFav) {
+            carregarFragmento(new FavoritosFragment());
         }else if (id == R.id.navProfile) {
             carregarFragmento(new SettingsFragment());
         }else {

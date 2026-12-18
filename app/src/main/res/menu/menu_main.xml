@@ -17,8 +17,8 @@
             android:icon="@drawable/ic_delivery"/>
         <item
             android:title="Carrinho"
-            android:id="@+id/navCartShop"
-            android:icon="@drawable/ic_cart_shop"/>
+            android:id="@+id/navFav"
+            android:icon="@drawable/ic_favorite"/>
         <item
             android:title="Perfil"
             android:id="@+id/navProfile"

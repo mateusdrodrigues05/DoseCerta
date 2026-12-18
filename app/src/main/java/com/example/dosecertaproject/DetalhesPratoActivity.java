@@ -3,6 +3,7 @@ package com.example.dosecertaproject;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,8 +19,11 @@ import com.example.dosecertaproject.databinding.ActivityDetalhesPratoBinding;
 public class DetalhesPratoActivity extends AppCompatActivity {
 
     public static final String PRATO_ID = "ID DO PRATO";
+    private static final int QUANTIDADE_MAXIMA = 10;
 
     private ActivityDetalhesPratoBinding binding;
+
+    private int quantidade = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,8 +39,9 @@ public class DetalhesPratoActivity extends AppCompatActivity {
             return insets;
         });
 
-        int id = getIntent().getIntExtra(PRATO_ID, -1);
+        binding.btnVoltar.setOnClickListener(v -> finish());
 
+        int id = getIntent().getIntExtra(PRATO_ID, -1);
         Prato prato = SingletonManagerRestaurant.getInstance().getPrato(id);
 
         if(prato != null){
@@ -46,7 +51,31 @@ public class DetalhesPratoActivity extends AppCompatActivity {
             Glide.with(this)
                     .load(prato.getImgCapa())
                     .into(binding.ivPrato);
+        } else{
+            Toast.makeText(this, "Prato não encontrado", Toast.LENGTH_SHORT).show();
+            finish();
         }
+
+        //favorito button
+        binding.btnFavorito.setOnClickListener(view -> view.setSelected(!view.isSelected()));
+
+
+
+        //button menos
+        binding.btnMenos.setOnClickListener(view -> {
+            if (quantidade > 1) {
+                quantidade--;
+                binding.tvQuantidade.setText(String.valueOf(quantidade));
+            }
+        });
+
+        //button++
+        binding.btnMais.setOnClickListener(view -> {
+            if(quantidade < QUANTIDADE_MAXIMA){
+                quantidade++;
+                binding.tvQuantidade.setText(String.valueOf(quantidade));
+            }
+        });
 
     }
 }
