@@ -26,7 +26,7 @@ public class PackDialogFragment extends DialogFragment {
 
     private Pack pack;
     private TextView tvTotal;
-    List<Prato> pratos = SingletonManagerRestaurant.getInstance().getPratos();
+    List<Prato> pratos = SingletonManagerRestaurant.getInstance(requireContext()).getPratos();
 
     public static PackDialogFragment newInstance(Pack pack) {
         PackDialogFragment dialog = new PackDialogFragment();
@@ -36,7 +36,7 @@ public class PackDialogFragment extends DialogFragment {
         args.putString("descricao", pack.getDescription());
         args.putDouble("preco", pack.getPrice());
         args.putInt("num_dishes", pack.getNum_dishes());
-        args.putInt("foto", pack.getFoto());
+        args.putString("foto", pack.getFoto());
         dialog.setArguments(args);
 
         return dialog;
@@ -53,7 +53,7 @@ public class PackDialogFragment extends DialogFragment {
                 args.getInt("num_dishes"),
                 args.getDouble("preco"),
                 args.getString("descricao"),
-                args.getInt("foto")
+                args.getString("foto")
         );
 
         // Reset all quantities every time dialog opens
@@ -150,9 +150,9 @@ public class PackDialogFragment extends DialogFragment {
         }
 
         //create a delivery list and save on singleton
-        Delivery novaDelivery = new Delivery(pack.getName(), "pendente", pack.getFoto(), pack.getPrice(), pratosSelecionados);
-        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
-        singleton.criarDelivery(novaDelivery);
+        /*Delivery novaDelivery = new Delivery(pack.getName(), "pendente", pack.getFoto(), pack.getPrice(), pratosSelecionados);
+        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance(requireContext());
+        singleton.criarDelivery(novaDelivery);*/
 
         for (Prato p : pratosSelecionados) {
             Log.d("DEBUG", p.getName() + " - " + p.getQuantidade());

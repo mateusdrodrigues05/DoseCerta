@@ -1,5 +1,7 @@
 package com.example.dosecertaproject.Adapters;
 
+import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.example.dosecertaproject.Models.Pack;
+import com.example.dosecertaproject.Models.SingletonManagerRestaurant;
 import com.example.dosecertaproject.R;
 
 import java.time.Instant;
@@ -52,6 +55,8 @@ public class ListaPacksRecyclerAdapter extends RecyclerView.Adapter<ListaPacksRe
         }
 
         public void bind(Pack pack) {
+            Context context = itemView.getContext();
+
             if(tvNome != null){
                 tvNome.setText(pack.getName());
             }
@@ -61,14 +66,15 @@ public class ListaPacksRecyclerAdapter extends RecyclerView.Adapter<ListaPacksRe
             if(tvPreco != null){
                 tvPreco.setText(String.format("€ %.2f", pack.getPrice()));
             }
-            if(ivPack != null){
+            if (ivPack != null) {
+                String urlCapa = SingletonManagerRestaurant.getInstance(context).getUrlAPI() + pack.getFoto();
+                Log.d("debug", urlCapa);
                 Glide.with(itemView.getContext())
-                        .load(pack.getFoto())
+                        .load(urlCapa)
+                        .placeholder(R.drawable.platesoffood)
+                        .error(R.drawable.platesoffood)
                         .into(ivPack);
             }
-            itemView.setOnClickListener(v -> {
-                if (listener != null) listener.onPackClick(pack);
-            });
             if (btnAdicionar != null) {
                 btnAdicionar.setOnClickListener(v -> {
                     if (listener != null) listener.onPackClick(pack);

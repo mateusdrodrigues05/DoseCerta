@@ -1,11 +1,27 @@
 package com.example.dosecertaproject.Models;
 
+import android.app.DownloadManager;
 import android.content.Context;
+import android.location.GnssAntennaInfo;
+import android.util.Log;
 
+import com.android.volley.DefaultRetryPolicy;
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.Volley;
 import com.example.dosecertaproject.R;
+import com.example.dosecertaproject.listener.PacksListener;
+import com.example.dosecertaproject.utils.PackJsonParser;
+
+import org.json.JSONArray;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import kotlin.collections.ArrayDeque;
 
@@ -13,12 +29,18 @@ public class SingletonManagerRestaurant {
 
     private static SingletonManagerRestaurant instance;
 
-    private static BDHelper bdHelper = null;
+    private static RequestQueue volleyQueue;
 
-    public static void iniciarBD(Context context){
-        if(bdHelper == null){
-            bdHelper = new BDHelper(context);
-        }
+    private static final String mUrlAPI = "http://vps-mateus.fernandomarcos.me/dosecerta/api";
+    private static final String TOKEN = "";
+
+
+    private ArrayList<Pack> listPacks = new ArrayList<>();
+
+    Map<String, String> authHeaders() {
+        Map<String, String> headers = new HashMap<>();
+        headers.put("Authorization", "Bearer " + TOKEN);
+        return headers;
     }
 
     private SingletonManagerRestaurant() {
@@ -30,23 +52,77 @@ public class SingletonManagerRestaurant {
         loadUsers();
     }
 
-    public static SingletonManagerRestaurant getInstance(){
+    public static SingletonManagerRestaurant getInstance(Context context){
         if(instance == null){
             instance = new SingletonManagerRestaurant();
+            volleyQueue = Volley.newRequestQueue(context);
         }
         return instance;
+    }
+
+    public String getUrlAPI(){
+        return mUrlAPI.replace("api", "");
+    }
+
+    public void getAllPacksAPI(final Context context, PacksListener listener) {
+        Log.d("debug", "A chamar: " + mUrlAPI);
+        if (!PackJsonParser.isConnectionInternet(context)) {
+            return;
+        }
+
+
+        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, mUrlAPI + "/packs", null, new Response.Listener<JSONArray>() {
+            @Override
+            public void onResponse(JSONArray jsonArray) {
+                Log.d("debug", "chegou -> " + jsonArray.length() + " itens");
+                ArrayList<Pack> packsAPI = PackJsonParser.parserJsonToPacks(jsonArray);
+                adicionarPackLista(packsAPI);
+
+                if(listener != null) {
+                    listener.onRefreshListaPacks(packsAPI);
+                }
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Log.e("VOLLEY", "Tipo: " + error.getClass().getName());
+                Log.e("VOLLEY", "Mensagem: " + error.getMessage(), error);
+
+                if (error.networkResponse != null) {
+                    Log.e("VOLLEY", "HTTP: " + error.networkResponse.statusCode);
+                }
+            }
+        });
+
+        volleyQueue.add(request);
+    }
+
+    public void adicionarPackLista(ArrayList<Pack> packs){
+        this.listPacks.clear();
+        for (Pack pack : packs){
+            listPacks.add(pack);
+        }
+    }
+
+    public ArrayList<Pack> getListPacks(){
+        return listPacks;
+    }
+
+    public ArrayList<Pack> popularPacks(){
+        ArrayList<Pack> listPopularPacks = new ArrayList<>(listPacks.subList(0, Math.min(4, listPacks.size())));
+        return listPopularPacks;
     }
 
 
     //==============BD===============
     //======packs=======
-    public List<Pack> getPacks(){
+    /*public List<Pack> getPacks(){
         return bdHelper.getAllPacksBD();
     }
 
     public ArrayList<Pack> getPopularPacks() {
         return new ArrayList<>(bdHelper.getAllPacksBD().subList(0, Math.min(4, bdHelper.getAllPacksBD().size())));
-    }
+    }*/
 
 
 

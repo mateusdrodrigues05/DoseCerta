@@ -42,7 +42,7 @@ public class DetalhesPratoActivity extends AppCompatActivity {
         binding.btnVoltar.setOnClickListener(v -> finish());
 
         int id = getIntent().getIntExtra(PRATO_ID, -1);
-        Prato prato = SingletonManagerRestaurant.getInstance().getPrato(id);
+        Prato prato = SingletonManagerRestaurant.getInstance(this).getPrato(id);
 
         if(prato != null){
             binding.tvNomePrato.setText(prato.getName());
@@ -76,6 +76,5 @@ public class DetalhesPratoActivity extends AppCompatActivity {
                 binding.tvQuantidade.setText(String.valueOf(quantidade));
             }
         });
-
     }
 }

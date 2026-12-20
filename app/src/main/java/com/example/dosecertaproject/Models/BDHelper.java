@@ -91,7 +91,7 @@ public class BDHelper extends SQLiteOpenHelper {
                         cursor.getInt(2),
                         cursor.getDouble(3),
                         cursor.getString(4),
-                        cursor.getInt(5)
+                        cursor.getString(5)
                 );
                 packs.add(pack);
             } while (cursor.moveToNext());
@@ -173,7 +173,7 @@ public class BDHelper extends SQLiteOpenHelper {
                     cursor.getInt(2),
                     cursor.getDouble(3),
                     cursor.getString(4),
-                    cursor.getInt(5)
+                    cursor.getString(5)
             );
         }
         cursor.close();

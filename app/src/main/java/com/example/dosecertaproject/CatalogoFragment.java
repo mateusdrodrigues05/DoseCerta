@@ -31,7 +31,7 @@ public class CatalogoFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentCatalogoBinding.inflate(inflater, container, false);
 
-        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
+        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance(requireContext());
 
         List<Prato> pratos = singleton.getPratos();
         DishesAdapter = new ListaDishesRecyclerAdapter(pratos, "Ver Mais");

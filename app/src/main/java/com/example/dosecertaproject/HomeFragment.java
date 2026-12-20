@@ -19,10 +19,11 @@ import com.example.dosecertaproject.Models.Prato;
 import com.example.dosecertaproject.Models.SingletonManagerRestaurant;
 import com.example.dosecertaproject.Models.User;
 import com.example.dosecertaproject.databinding.FragmentHomeBinding;
+import com.example.dosecertaproject.listener.PacksListener;
 
 import java.util.ArrayList;
 
-public class HomeFragment extends Fragment {
+public class HomeFragment extends Fragment implements PacksListener {
 
     private FragmentHomeBinding binding;
 
@@ -37,9 +38,9 @@ public class HomeFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
-        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
+        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance(requireContext());
 
-        singleton.iniciarBD(requireContext());
+        //singleton.iniciarBD(requireContext());
 
         //===== CurrentUser info ======
         User currentUser = singleton.getCurrentUser();
@@ -51,8 +52,8 @@ public class HomeFragment extends Fragment {
 
 
         //===== Popular Packs ========
-        ArrayList<Pack> popularPaks = singleton.getPopularPacks();
-        PacksAdapter = new ListaPacksRecyclerAdapter(popularPaks, pack -> {
+        //ArrayList<Pack> popularPaks = singleton.popularPacks();
+        PacksAdapter = new ListaPacksRecyclerAdapter(new ArrayList<>(), pack -> {
             Intent intent = new Intent(getActivity(), PacksActivity.class);
             startActivity(intent);
         }, R.layout.item_pack_home);
@@ -60,6 +61,12 @@ public class HomeFragment extends Fragment {
         //set the list of popular packs
         binding.rvPopularPacks.setLayoutManager(new LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false));
         binding.rvPopularPacks.setAdapter(PacksAdapter);
+
+        //Show cached data (if any)
+        atualizarLista(singleton.getListPacks());
+
+        //Fetch fresh data
+        singleton.getAllPacksAPI(requireContext(), this);
 
 
 
@@ -87,5 +94,22 @@ public class HomeFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
+    }
+
+    public void atualizarLista(ArrayList<Pack> tempPacks) {
+        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance(requireContext());
+        ArrayList<Pack> popular = singleton.popularPacks();
+
+        PacksAdapter = new ListaPacksRecyclerAdapter(popular, pack -> {
+            startActivity(new Intent(requireContext(), PacksActivity.class));
+        }, R.layout.item_pack_home);
+
+        binding.rvPopularPacks.setAdapter(PacksAdapter);
+    }
+
+    @Override
+    public void onRefreshListaPacks(ArrayList<Pack> packs) {
+        if (binding == null || packs == null) return;
+        atualizarLista(packs);
     }
 }

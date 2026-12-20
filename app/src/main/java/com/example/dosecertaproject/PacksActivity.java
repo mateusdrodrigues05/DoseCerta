@@ -5,6 +5,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,12 +18,15 @@ import com.example.dosecertaproject.Adapters.ListaPacksRecyclerAdapter;
 import com.example.dosecertaproject.Models.Pack;
 import com.example.dosecertaproject.Models.SingletonManagerRestaurant;
 import com.example.dosecertaproject.databinding.ActivityPacksBinding;
+import com.example.dosecertaproject.listener.PacksListener;
 
 import java.util.ArrayList;
 
-public class PacksActivity extends AppCompatActivity {
+public class PacksActivity extends AppCompatActivity implements PacksListener {
 
     private ActivityPacksBinding binding;
+
+    private ListaPacksRecyclerAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,10 +45,16 @@ public class PacksActivity extends AppCompatActivity {
             return insets;
         });
 
-        ArrayList<Pack> packs = (ArrayList<Pack>) SingletonManagerRestaurant.getInstance().getPacks();
+        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance(this);
+
+        if (singleton.getListPacks() != null) {
+            atualizarLista(singleton.getListPacks());
+        }
 
 
-        ListaPacksRecyclerAdapter adaptador = new ListaPacksRecyclerAdapter(packs,
+        singleton.getAllPacksAPI(this, PacksActivity.this);
+
+        adapter = new ListaPacksRecyclerAdapter(singleton.getListPacks(),
                 new ListaPacksRecyclerAdapter.OnPackClickListener() {
                     @Override
                     public void onPackClick(Pack pack) {
@@ -55,8 +65,16 @@ public class PacksActivity extends AppCompatActivity {
 
 
         binding.rvPacks.setLayoutManager(new LinearLayoutManager(this));
-        binding.rvPacks.setAdapter(adaptador);
+        binding.rvPacks.setAdapter(adapter);
         binding.rvPacks.setNestedScrollingEnabled(false);
+    }
+
+    public void atualizarLista (ArrayList<Pack> tempPacks){
+        adapter = new ListaPacksRecyclerAdapter(tempPacks, pack -> {
+            //TODO: show dialog with dishes
+            Toast.makeText(this, "Show Dialog with dishes", Toast.LENGTH_SHORT).show();
+        }, R.layout.item_pack);
+        binding.rvPacks.setAdapter(adapter);
     }
 
     @Override
@@ -67,4 +85,11 @@ public class PacksActivity extends AppCompatActivity {
         }
         return super.onOptionsItemSelected(item);
     }
+
+    @Override
+    public void onRefreshListaPacks(ArrayList<Pack> packs) {
+        atualizarLista(packs);
+    }
+
+
 }

@@ -36,7 +36,7 @@ public class DeliveryFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        List<Delivery> deliveries = SingletonManagerRestaurant.getInstance().getDeliveries();
+        List<Delivery> deliveries = SingletonManagerRestaurant.getInstance(requireContext()).getDeliveries();
         binding.rvEntregas.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvEntregas.setAdapter(new ListaDeliveryRecyclerAdapter(deliveries));
     }

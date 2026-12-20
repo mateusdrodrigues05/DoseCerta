@@ -8,10 +8,10 @@ public class Pack {
     public int num_dishes;
     public double price;
     public String description;
-    public int foto;
+    public String foto;
 
 
-    public Pack(int id, String name, int num_dishes, double price, String description, int foto){
+    public Pack(int id, String name, int num_dishes, double price, String description, String foto){
         this.id = id;
         this.name = name;
         this.num_dishes = num_dishes;
@@ -57,11 +57,11 @@ public class Pack {
         this.description = description;
     }
 
-    public int getFoto() {
+    public String getFoto() {
         return foto;
     }
 
-    public void setFoto(int foto) {
+    public void setFoto(String foto) {
         this.foto = foto;
     }
 }

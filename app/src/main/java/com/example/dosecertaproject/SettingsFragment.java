@@ -29,7 +29,7 @@ public class SettingsFragment extends Fragment {
         SharedPreferences preferences = getActivity().getSharedPreferences("login_data", Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = preferences.edit();
         binding.btnLogout.setOnClickListener(v -> {
-            SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
+            SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance(requireContext());
             singleton.logout();
             //clear preferences
             editor.clear();

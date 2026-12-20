@@ -24,7 +24,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class LoginActivity extends AppCompatActivity {
 
     private ActivityLoginBinding binding;
-    private SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance();
+    private SingletonManagerRestaurant singleton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,7 +32,9 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        singleton.iniciarBD(this);
+        //singleton.iniciarBD(this);
+
+        singleton = SingletonManagerRestaurant.getInstance(this);
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
