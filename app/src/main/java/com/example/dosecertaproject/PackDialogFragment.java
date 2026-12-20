@@ -26,12 +26,13 @@ public class PackDialogFragment extends DialogFragment {
 
     private Pack pack;
     private TextView tvTotal;
-    List<Prato> pratos = SingletonManagerRestaurant.getInstance(requireContext()).getPratos();
+
 
     public static PackDialogFragment newInstance(Pack pack) {
         PackDialogFragment dialog = new PackDialogFragment();
 
         Bundle args = new Bundle();
+        args.putInt("id", pack.getId());
         args.putString("nome", pack.getName());
         args.putString("descricao", pack.getDescription());
         args.putDouble("preco", pack.getPrice());
@@ -45,6 +46,9 @@ public class PackDialogFragment extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
+        //Request a api feito no ficheiro packactivity e aqui so se le a lista que ja esta carregada
+        SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance(requireContext());
+        ArrayList<Prato> listPratos = singleton.getListPratos();
 
         Bundle args = getArguments();
         pack = new Pack(
@@ -57,7 +61,7 @@ public class PackDialogFragment extends DialogFragment {
         );
 
         // Reset all quantities every time dialog opens
-        for (Prato p : pratos) p.setQuantidade(0);
+        for (Prato p : listPratos) p.setQuantidade(0);
 
         // Inflate custom view
         View view = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_pack, null);
@@ -67,14 +71,15 @@ public class PackDialogFragment extends DialogFragment {
         TextView tvLimite = view.findViewById(R.id.tvDialogLimite);
         tvTotal = view.findViewById(R.id.tvDialogTotal);
 
+        //Log.d("DEBUG", "pack selecionado -> id " + pack.getId());
         tvNome.setText(pack.getName());
         tvLimite.setText("Seleciona " + pack.getNum_dishes() + " pratos");
-        atualizarTotal(pratos);
+        atualizarTotal(listPratos);
 
         // Add each dish row dynamically
         LinearLayout container = view.findViewById(R.id.containerPratos);
 
-        for (Prato prato : pratos) {
+        for (Prato prato : listPratos) {
             View row = LayoutInflater.from(requireContext()).inflate(R.layout.item_prato_dialog, container, false);
 
             TextView tvNomePrato  = row.findViewById(R.id.tvNomePrato);
@@ -85,11 +90,11 @@ public class PackDialogFragment extends DialogFragment {
             tvNomePrato.setText(prato.getName());
 
             btnMais.setOnClickListener(v -> {
-                int total = getTotalSelecionado(pratos);
+                int total = getTotalSelecionado(listPratos);
                 if (total < pack.getNum_dishes()) {
                     prato.setQuantidade(prato.getQuantidade() + 1);
                     tvQuantidade.setText(String.valueOf(prato.getQuantidade()));
-                    atualizarTotal(pratos);
+                    atualizarTotal(listPratos);
                 } else {
                     Toast.makeText(requireContext(),
                             "Limite de " + pack.getNum_dishes() + " pratos atingido!",
@@ -101,7 +106,7 @@ public class PackDialogFragment extends DialogFragment {
                 if (prato.getQuantidade() > 0) {
                     prato.setQuantidade(prato.getQuantidade() - 1);
                     tvQuantidade.setText(String.valueOf(prato.getQuantidade()));
-                    atualizarTotal(pratos);
+                    atualizarTotal(listPratos);
                 }
             });
 
@@ -112,13 +117,13 @@ public class PackDialogFragment extends DialogFragment {
                 .setView(view)
                 .setPositiveButton("Confirmar", (dialog, which) -> {
                     // Verification — must select exactly num_dishes
-                    int total = getTotalSelecionado(pratos);
+                    int total = getTotalSelecionado(listPratos);
                     if (total < pack.getNum_dishes()) {
                         Toast.makeText(requireContext(),
-                                "Faltam " + (pack.getNum_dishes() - total) + " pratos!",
+                                "Faltam " + (pack.getNum_dishes() - total) + " Pratos!",
                                 Toast.LENGTH_SHORT).show();
                     } else {
-                        criarPack(pratos, pack);
+                        criarPack(listPratos, pack);
                         Toast.makeText(requireContext(),
                                 "Pack confirmado!", Toast.LENGTH_SHORT).show();
                     }

@@ -33,8 +33,8 @@ public class CatalogoFragment extends Fragment {
 
         SingletonManagerRestaurant singleton = SingletonManagerRestaurant.getInstance(requireContext());
 
-        List<Prato> pratos = singleton.getPratos();
-        DishesAdapter = new ListaDishesRecyclerAdapter(pratos, "Ver Mais");
+        //ArrayList<Prato> pratos = singleton.listPratos();
+        //DishesAdapter = new ListaDishesRecyclerAdapter(pratos, "Ver Mais");
 
         binding.rvPratos.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvPratos.setAdapter(DishesAdapter);

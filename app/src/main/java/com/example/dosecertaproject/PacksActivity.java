@@ -67,12 +67,14 @@ public class PacksActivity extends AppCompatActivity implements PacksListener {
         binding.rvPacks.setLayoutManager(new LinearLayoutManager(this));
         binding.rvPacks.setAdapter(adapter);
         binding.rvPacks.setNestedScrollingEnabled(false);
+
+        singleton.getAlPratosAPI(this);
     }
 
     public void atualizarLista (ArrayList<Pack> tempPacks){
         adapter = new ListaPacksRecyclerAdapter(tempPacks, pack -> {
-            //TODO: show dialog with dishes
-            Toast.makeText(this, "Show Dialog with dishes", Toast.LENGTH_SHORT).show();
+            PackDialogFragment dialog = PackDialogFragment.newInstance(pack);
+            dialog.show(getSupportFragmentManager(), "PackDialog");
         }, R.layout.item_pack);
         binding.rvPacks.setAdapter(adapter);
     }

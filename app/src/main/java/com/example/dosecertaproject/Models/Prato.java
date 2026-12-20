@@ -7,21 +7,24 @@ public class Prato {
     public String name;
     public String description;
     public double preco;
-    public int imgCapa;
+    public String imgCapa;
     public int quantidade;
 
 
-    public Prato(String name, String description, double preco, int imgCapa) {
-        this.id = autoIncrementId;
+    public Prato(int id, String name, String description, String imgCapa) {
+        this.id = id;
         this.name = name;
         this.description = description;
-        this.preco = preco;
         this.imgCapa = imgCapa;
         this.quantidade = 0;
     }
 
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public double getPreco() {
@@ -32,11 +35,11 @@ public class Prato {
         this.preco = preco;
     }
 
-    public int getImgCapa() {
+    public String getImgCapa() {
         return imgCapa;
     }
 
-    public void setImgCapa(int imgCapa) {
+    public void setImgCapa(String imgCapa) {
         this.imgCapa = imgCapa;
     }
 

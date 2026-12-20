@@ -15,6 +15,7 @@ import com.android.volley.toolbox.Volley;
 import com.example.dosecertaproject.R;
 import com.example.dosecertaproject.listener.PacksListener;
 import com.example.dosecertaproject.utils.PackJsonParser;
+import com.example.dosecertaproject.utils.PratosJsonParser;
 
 import org.json.JSONArray;
 
@@ -32,10 +33,9 @@ public class SingletonManagerRestaurant {
     private static RequestQueue volleyQueue;
 
     private static final String mUrlAPI = "http://vps-mateus.fernandomarcos.me/dosecerta/api";
+
     private static final String TOKEN = "";
 
-
-    private ArrayList<Pack> listPacks = new ArrayList<>();
 
     Map<String, String> authHeaders() {
         Map<String, String> headers = new HashMap<>();
@@ -44,10 +44,10 @@ public class SingletonManagerRestaurant {
     }
 
     private SingletonManagerRestaurant() {
-        pratos = new ArrayList<>();
+        //pratos = new ArrayList<>();
         deliveries = new ArrayList<>();
         users = new ArrayList<>();
-        loadPratos();
+        //loadPratos();
         loadDeliveries();
         loadUsers();
     }
@@ -63,6 +63,9 @@ public class SingletonManagerRestaurant {
     public String getUrlAPI(){
         return mUrlAPI.replace("api", "");
     }
+
+    //  region - Packs API
+    private ArrayList<Pack> listPacks = new ArrayList<>();
 
     public void getAllPacksAPI(final Context context, PacksListener listener) {
         Log.d("debug", "A chamar: " + mUrlAPI);
@@ -113,6 +116,9 @@ public class SingletonManagerRestaurant {
         return listPopularPacks;
     }
 
+    //endregion
+
+
 
     //==============BD===============
     //======packs=======
@@ -127,27 +133,64 @@ public class SingletonManagerRestaurant {
 
 
     //========Dishes==========
-    private List<Prato> pratos;
+    public ArrayList<Prato> listPratos = new ArrayList<>();
     private List<Prato> popularPratos;
 
-    public List<Prato> getPratos() { return pratos; }
+    //public List<Prato> getPratos() { return pratos; }
+    public void getAlPratosAPI(final Context context){
+        if(!PackJsonParser.isConnectionInternet(context)){
+            return;
+        }
+
+        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, mUrlAPI + "/pratos", null, new Response.Listener<JSONArray>() {
+            @Override
+            public void onResponse(JSONArray jsonArray) {
+                ArrayList<Prato> pratosAPI = PratosJsonParser.parserJsonToPratos(jsonArray);
+                Log.d("debug", pratosAPI.toString());
+                adicionarPratosLista(pratosAPI);
+            }
+        }, new Response.ErrorListener() {
+            @Override
+            public void onErrorResponse(VolleyError error) {
+                Log.e("VOLLEY", "Tipo: " + error.getClass().getName());
+                Log.e("VOLLEY", "Mensagem: " + error.getMessage(), error);
+
+                if (error.networkResponse != null) {
+                    Log.e("VOLLEY", "HTTP: " + error.networkResponse.statusCode);
+                }
+            }
+        });
+
+        volleyQueue.add(request);
+    }
+
+    private void adicionarPratosLista(ArrayList<Prato> pratosAPI) {
+        listPratos.clear();
+        for (Prato prato: pratosAPI) {
+            listPratos.add(prato);
+        }
+    }
+
+    public ArrayList<Prato> getListPratos(){
+        return listPratos;
+    }
 
     public ArrayList<Prato> getPopularDishes() {
-        popularPratos = pratos.subList(0, Math.min(5, pratos.size()));
+        popularPratos = listPratos.subList(0, Math.min(5, listPratos.size()));
         return new ArrayList<>(popularPratos);
     }
 
-    private void loadPratos() {
-        pratos.add(new Prato("Frango Grelhado",    "Frango grelhado com legumes", 12.99, R.drawable.platesoffood));
-        pratos.add(new Prato("Bacalhau com Natas", "Bacalhau cremoso com natas", 12.99, R.drawable.platesoffood));
-        pratos.add(new Prato("Arroz de Pato",      "Arroz de pato estufado", 12.99, R.drawable.platesoffood));
-        pratos.add(new Prato("Salmão no Forno",    "Salmão assado com batata", 12.99, R.drawable.platesoffood));
-        pratos.add(new Prato("Massa à Bolonhesa",  "Massa com molho de carne", 12.99, R.drawable.platesoffood));
-    }
+    /*private void loadPratos() {
+        pratos.add(new Prato("Frango Grelhado",    "Frango grelhado com legumes", 12.99, null));
+        pratos.add(new Prato("Bacalhau com Natas", "Bacalhau cremoso com natas", 12.99, null));
+        pratos.add(new Prato("Arroz de Pato",      "Arroz de pato estufado", 12.99, null));
+        pratos.add(new Prato("Salmão no Forno",    "Salmão assado com batata", 12.99, null));
+        pratos.add(new Prato("Massa à Bolonhesa",  "Massa com molho de carne", 12.99, null));
+    }*/
 
     public Prato getPrato(int id){
-        if(id >= 0 && id < pratos.size()){
-            return pratos.get(id);
+        if(id >= 0 && id < listPratos.size()){
+            return listPratos.get(id);
         }
         return null;
     }
