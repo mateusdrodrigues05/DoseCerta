@@ -173,7 +173,7 @@
             android:layout_marginTop="16dp"
             android:background="@drawable/bg_button_outline"
             android:stateListAnimator="@null"
-            android:text="Já tenho conta? Entrar"
+            android:text="Já tem conta? Faça Login"
             android:textColor="@color/white"
             android:textSize="15sp"
             android:textStyle="bold" />

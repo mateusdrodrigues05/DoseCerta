@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,62 +44,45 @@ public class LoginActivity extends AppCompatActivity {
         });
 
 
-        SharedPreferences preferences = null;
-        try {
-            MasterKey masterKey = new MasterKey.Builder(this)
-                    .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-                    .build();
 
-            preferences = EncryptedSharedPreferences.create(
-                    this,
-                    "login_data",
-                    masterKey,
-                    EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-                    EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-            );
+        SharedPreferences prefs = getSharedPreferences("auth", MODE_PRIVATE);
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        String savedToken = prefs.getString("token", null);
+        boolean remember = prefs.getBoolean("remember", false);
 
-        if(preferences.getBoolean("remember_me", false)){
-            String email = preferences.getString("email", "");
-            String password = preferences.getString("password", "");
-
-            if(singleton.login(email, password)){
-                Intent intent = new Intent(LoginActivity.this, MenuMainActivity.class);
-                startActivity(intent);
-                finish();
-            }
+        if(savedToken != null && remember){
+            Intent intent = new Intent(LoginActivity.this, MenuMainActivity.class);
+            startActivity(intent);
+            finish();
+        }else{
+            prefs.edit().clear().apply();
         }
 
 
-        final SharedPreferences finalPreferences = preferences;
+        //final SharedPreferences finalPreferences = preferences;
         binding.loginButton.setOnClickListener(v->{
             String inputEmail = binding.emailInput.getText().toString();
             String inputPass = binding.passwordInput.getText().toString();
-            //Log.d("DEBUG", "email " + inputEmail + " pass " + inputPass);
+            boolean rememberMe = binding.checkRemember.isChecked();
 
-
-            if(singleton.login(inputEmail, inputPass)){
-                Log.d("DEBUG", "Login bem sucedido " + singleton.getCurrentUser().getEmail());
-
-                if(binding.checkRemember.isChecked()){
-
-                    SharedPreferences.Editor editor = finalPreferences.edit();
-
-                    editor.putString("email", inputEmail);
-                    editor.putString("password", inputPass);
-                    editor.putBoolean("remember_me", true);
-                    editor.apply();
+            singleton.login(inputEmail, inputPass, new SingletonManagerRestaurant.AuthCallback() {
+                //login success
+                @Override
+                public void onSuccess(String token) {
+                    prefs.edit()
+                            .putString("token", token)
+                            .putBoolean("remember", rememberMe)
+                            .apply();
+                    Intent intent = new Intent(LoginActivity.this, MenuMainActivity.class);
+                    startActivity(intent);
+                    finish();
                 }
-
-                Intent intent = new Intent(LoginActivity.this, MenuMainActivity.class);
-                startActivity(intent);
-            }else{
-                Snackbar.make(binding.getRoot(), "Login Falhou. Email ou Password incorretas", Snackbar.LENGTH_SHORT).show();
-                Log.d("DEBUG", "Login falhou");
-            }
+                //login failed
+                @Override
+                public void onError(String message) {
+                    Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_LONG).show();
+                }
+            });
         });
 
         binding.registerButton.setOnClickListener(v->{

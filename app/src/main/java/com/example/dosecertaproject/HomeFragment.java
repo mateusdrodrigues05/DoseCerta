@@ -1,7 +1,11 @@
 package com.example.dosecertaproject;
 
+import static android.content.Context.MODE_PRIVATE;
+
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -20,6 +24,8 @@ import com.example.dosecertaproject.Models.SingletonManagerRestaurant;
 import com.example.dosecertaproject.Models.User;
 import com.example.dosecertaproject.databinding.FragmentHomeBinding;
 import com.example.dosecertaproject.listener.PacksListener;
+
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 
@@ -43,13 +49,22 @@ public class HomeFragment extends Fragment implements PacksListener {
         //singleton.iniciarBD(requireContext());
 
         //===== CurrentUser info ======
-        User currentUser = singleton.getCurrentUser();
-        if(currentUser != null){
-            binding.userNameText.setText(currentUser.getUsername());
-        }else{
-            binding.userNameText.setText("Não Indentificado");
-        }
+        SharedPreferences preferences = requireContext().getSharedPreferences("auth", MODE_PRIVATE);
+        String token = preferences.getString("token", null);
 
+        if(token != null){
+            singleton.getCurrentUser(token, new SingletonManagerRestaurant.UserCallback() {
+                @Override
+                public void onSuccess(JSONObject user) {
+                    binding.userNameText.setText(user.optString("username", "Nome Indefinido"));
+                }
+
+                @Override
+                public void onError(int code, String message) {
+
+                }
+            });
+        }
 
         //===== Popular Packs ========
         //ArrayList<Pack> popularPaks = singleton.popularPacks();
